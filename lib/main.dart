@@ -1,0 +1,84 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'firebase_options.dart';
+import 'invoices_page.dart';
+import 'auth_gate.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  runApp(const ProviderScope(child: FatouraApp()));
+}
+
+const _text = TextTheme(
+  titleLarge: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+  titleMedium: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+  titleSmall: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+  bodyLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+  bodyMedium: TextStyle(fontSize: 16.5, fontWeight: FontWeight.w600),
+  bodySmall: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+  labelLarge: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+);
+
+class FatouraApp extends StatelessWidget {
+  const FatouraApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'فاتورة',
+      debugShowCheckedModeBanner: false,
+      locale: const Locale('ar'),
+      supportedLocales: const [Locale('ar'), Locale('en')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0F766E)),
+        scaffoldBackgroundColor: const Color(0xFFF5F8F8),
+        textTheme: _text,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.transparent,
+          surfaceTintColor: Colors.transparent,
+          elevation: 0,
+          centerTitle: false,
+        ),
+        cardTheme: CardThemeData(
+          elevation: 0,
+          margin: EdgeInsets.zero,
+          color: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+          ),
+        ),
+        listTileTheme: const ListTileThemeData(
+          contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: Colors.white,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: BorderSide.none,
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: BorderSide.none,
+          ),
+        ),
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+            minimumSize: const Size.fromHeight(54),
+            textStyle:
+                const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+          ),
+        ),
+      ),
+      home: const AuthGate(),
+    );
+  }
+}

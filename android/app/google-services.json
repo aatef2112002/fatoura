@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "873801798810",
+    "project_id": "fixit-6e65c",
+    "storage_bucket": "fixit-6e65c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:873801798810:android:1588c5b9f709e02e1bbb23",
+        "android_client_info": {
+          "package_name": "com.example.fatoura"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCn_sE8tjPAmGGMgxzRU3qO9D372XAyYOQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:873801798810:android:a23b287277d53ba81bbb23",
+        "android_client_info": {
+          "package_name": "com.example.it_assets"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCn_sE8tjPAmGGMgxzRU3qO9D372XAyYOQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
