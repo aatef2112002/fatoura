@@ -5,10 +5,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'firebase_options.dart';
 import 'invoices_page.dart';
 import 'auth_gate.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  FirebaseFirestore.instance.settings = const Settings(
+    persistenceEnabled: true,
+    cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
+  );
   runApp(const ProviderScope(child: FatouraApp()));
 }
 
@@ -78,7 +84,42 @@ class FatouraApp extends StatelessWidget {
           ),
         ),
       ),
-      home: const AuthGate(),
+      home: const _ConnectivityShell(child: AuthGate()),
+    );
+  }
+}
+class _ConnectivityShell extends StatelessWidget {
+  const _ConnectivityShell({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<List<ConnectivityResult>>(
+      stream: Connectivity().onConnectivityChanged,
+      builder: (context, snap) {
+        final results = snap.data ?? const [ConnectivityResult.wifi];
+        final offline =
+            results.every((r) => r == ConnectivityResult.none);
+        return Column(
+          children: [
+            if (offline)
+              Material(
+                color: Colors.orange.shade800,
+                child: const SafeArea(
+                  bottom: false,
+                  child: Padding(
+                    padding: EdgeInsets.all(8),
+                    child: Text(
+                      'مفيش نت — التعديلات هتتزامن لما يرجع',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                ),
+              ),
+            Expanded(child: child),
+          ],
+        );
+      },
     );
   }
 }
